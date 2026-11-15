@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Whole Kit and Caboodle · BIGGER! The Dev Log</title>
+<meta name="description" content="Saturday: a closer look at every asset, a new stuntman, a menu you can blow up, a sandbox to play in, and two more tools after midnight.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Whole Kit and Caboodle">
+<meta property="og:description" content="Saturday: a closer look at every asset, a new stuntman, a menu you can blow up, a sandbox to play in, and two more tools after midnight.">
+<meta property="og:image" content="https://derbadunkadunk.github.io/bigger-devlog/media/D9-1726-day9dev-title-1080p.jpg">
+<meta property="og:url" content="https://derbadunkadunk.github.io/bigger-devlog/post-3/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../static/style.css">
+</head>
+<body class="theme-screening">
+<header class="mast">
+  <a class="mark" href="../">BIGGER!<span>The Dev Log</span></a>
+  <nav><a href="../">All posts</a></nav>
+</header>
+<div class="tiles" aria-hidden="true"></div>
+<main>
+<article>
+  <header class="head">
+    <p class="kicker">Post 3 · Saturday</p>
+    <h1>The Whole Kit and Caboodle</h1>
+    <p class="standfirst">Saturday: a closer look at every asset, a new stuntman, a menu you can blow up, a sandbox to play in, and two more tools after midnight.</p>
+    <p class="byline">By Duncan Rose <span>·</span> Nov 14, 2026 <span>·</span> 5 min read</p>
+  </header>
+  <figure class="hero"><img src="../media/D9-1726-day9dev-title-1080p.jpg" alt="The game&#x27;s title screen: a pixel-lettered BIGGER! sign ringed with bulbs over a call sheet on a clipboard, listing the four scenes and The Back Lot."><figcaption>The new title in the packaged game: the sign lit with bulbs, over a call sheet on a clipboard.</figcaption></figure>
+  <div class="body">
+<p>Saturday was the last full day of development, meaning I had to really decide what to focus on or change. This was a difficult process, and it is hard to keep your scope realistic. For instance, I wanted our finale to include a moving train you could blow up, but it was just too big a job to risk. Instead, I made sure all the assets look as they should in-game, and added two new tools to the player&rsquo;s kit. I think the new tools are actually a better addition than the train would have been, so keeping within scope made me get creative with the time left.</p>
+<h2>Up close</h2>
+<p>At first it looked like the props weren&rsquo;t cut too far, they were welded. The cleanup welded Rodin&rsquo;s split vertices and threw away its normals, so walls crumpled. Skipping the weld fixed 11 props for free. I hadn&rsquo;t checked the meshes before, or adjusted them, as I wanted to get things placed in the game quickly as a proof of concept.</p>
+<p>Rodin generation was a huge help for this, and once we had a more concrete direction, I was able to accurately regenerate assets that still weren&rsquo;t quite right. We were also cutting the triangles in the models too much, leading to broken-looking models. That has since been fixed, and I believe it is a huge boon to the look of the game. Being able to use Claude to quickly adjust and swap textures was instrumental in the process as well, as I was able to quickly determine that textures at 1K were nearly identical in play to 2K, saving us space.</p>
+<p>We were also able to regenerate proper models of both a stagecoach and the stuntman trying to survive our scenes. I liked the look of our original model, but his elbows were too small and didn&rsquo;t make physical sense. At first Claude made some adjustments to see if we could fix the model without regenerating it, but I wasn&rsquo;t happy with the results. With the opportunity to regenerate the stuntman, I wanted to look at some alternative options. While these stuntman designs were all interesting in their own right, I felt that our original was the correct sort of idea. With that in mind, Rodin generated three more models in that style for me to choose from.</p>
+<div class="pair">
+<figure class=""><img src="../media/D9-1930-assetfix-fire-escape-roof-rail-closeups.jpg" alt="A tenement's fire escape and a coach's roof rail, raw and in game, textured and in grey; the in-game railings are broken." loading="lazy"><figcaption>Rodin's raw mesh beside the game's, textured and in grey: cut from 500,000 triangles to 25,000, the railings broke apart.</figcaption></figure>
+<figure class=""><img src="../media/D9-1945-assetfix-full-detail-tenement.jpg" alt="The tenement today and at full detail, textured and in grey, with close-ups of the fire escape." loading="lazy"><figcaption>At full detail, drawn by Nanite, the fire escape is whole again.</figcaption></figure>
+</div>
+<div class="wide">
+<figure class=""><img src="../media/D9-2003-stuntman-options.jpg" alt="Eight stuntman designs in a grid beside the game's current lead, each shown front, three-quarter and in grey." loading="lazy"><figcaption>Eight new stuntman designs from Rodin's High tier, beside the lead we had, each checked for logos front and back.</figcaption></figure>
+</div>
+<figure class=""><img src="../media/D9-2015-stuntman-yellow-options.jpg" alt="The current lead and a first yellow take, then three more stuntmen in yellow suits, A to C, with close-ups of their heads." loading="lazy"><figcaption>Three more in yellow, as I asked (A to C, under the lead we had and a first take I didn't like). I picked C, the 1970s stunt double.</figcaption></figure>
+<h2>The &lsquo;Look&rsquo;</h2>
+<p>Once the idea for the game had come to fruition, nearly from the beginning, I knew we would have to blow up our title in the menu. The first step was to get &ldquo;BIGGER!&rdquo; physically in the game, and then I moved on to finding the best way to explode it over the menu.</p>
+<p>Our menus and UI definitely needed sprucing up as well, which was a fairly simple and easy process, thanks to Claude and to knowing exactly what direction I wanted to take them. Once these were in, the game really started to take the shape I had imagined.</p>
+<p>Another step in realizing what I had imagined was placing and adjusting all the assets by hand. Every asset outside the play area is now where I want it: I went through each scene and moved and turned whatever wasn&rsquo;t right myself. While doing this, I realized some assets needed to phase in and out, so they weren&rsquo;t blocking the player&rsquo;s view in certain camera shots. I am very happy with how this all turned out.</p>
+<div class="wide">
+<figure class=""><img src="../media/D9-1640-menu-sign-blast-strips.jpg" alt="Two strips of seven frames: the BIGGER! sign blowing apart, first in the middle, then letter by letter." loading="lazy"><figcaption>My idea, tried in the menu's own sim: two charges, then a charge per letter. The whole word goes in about 0.2 s.</figcaption></figure>
+</div>
+<div class="pair">
+<figure class=""><img src="../media/D9-1707-settings-card.jpg" alt="The Settings card on the clipboard: camera shake, four volume sliders, window, resolution, quality and VSync." loading="lazy"><figcaption>Settings: camera shake, four volumes, and the display.</figcaption></figure>
+<figure class=""><img src="../media/D9-1718-pause-card.jpg" alt="The pause card: resume, retake keeping the rig, start the scene over, settings, back to the title." loading="lazy"><figcaption>Pause holds the take: a paused take ends exactly as one that never stopped.</figcaption></figure>
+</div>
+<figure class=""><img src="../media/D9-1858-see-through-fade-s2-shot2.jpg" alt="Four frames of a fence in front of a saloon fading from solid to gone." loading="lazy"><figcaption>Props you can see through: the rails fade out while the mouse is over them, in the one shot they block.</figcaption></figure>
+<aside class="box">
+<p class="box-title">The Back Lot: why a sandbox</p>
+<p>With the destructibility and creativity of the game, a full-blown sandbox level where you are free to experiment and test out ideas and tools felt like a no-brainer. It is definitely one of the most fun parts of the game, in my opinion, and it has really inspired ideas for future levels. A scene creator almost seems like a no-brainer as well&hellip; hmm.</p>
+</aside>
+<aside class="box">
+<p class="box-title">Past the freeze: the iron girder</p>
+<ul>
+<li><strong>My call, added after midnight against the recommendation of Claude:</strong> &ldquo;it really ups the dynamism of the play.&rdquo; I say.</li>
+<li><strong>Its own blued-steel colour,</strong> picked on a sheet: plain iron took each scene&rsquo;s metal colour, the car&rsquo;s red or the train&rsquo;s black.</li>
+<li><strong>Found on the way:</strong> the placement preview had never drawn, since Thursday. It&rsquo;s fixed for every piece now.</li>
+<li><strong>A twin test caught a hidden difference:</strong> a girder tank cracked on different lines from an iron one. Fixed.</li>
+<li><strong>Fable 5.2 reviewed it:</strong> no bugs, five risks, all fixed.</li>
+<li><strong>My play test:</strong> It was immediately fun to use and close to what I imagined, but players needed a way to quickly create flat planes. So Ctrl-drag now lays a whole plate, and a new Iron tank takes one drag for its floor and one click for its walls. 57 tests, all passing.</li>
+</ul>
+</aside>
+<div class="wide">
+<figure class=""><video src="../media/D9-0127-girder-blast-clip.mp4" autoplay muted loop playsinline preload="metadata" aria-label="On a green-screen stage, an iron tank of water and an iron frame; a charge tears the tank open and water floods the floor while the frame stands."></video><figcaption>The girder spike on The Back Lot: a large charge tears an iron tank open and floods the floor, and the frame beside it stands. A silent editor recording.</figcaption></figure>
+</div>
+<aside class="box">
+<p class="box-title">The creek I kept</p>
+<ul>
+<li><strong>Scene 4&rsquo;s takes wandered from run to run.</strong> Claude traced it: the creek never settles, and Prep runs in real time, so ACTION catches it at a different moment each time.</li>
+<li><strong>Two steel kerbs would freeze it:</strong> the same rig then scores exactly the same every time.</li>
+<li><strong>I kept it moving.</strong> It looks more interesting, and the Director&rsquo;s Cut still replays each take exactly.</li>
+</ul>
+</aside>
+<figure class=""><img src="../media/D9-0054-s4-creek-asbuilt-vs-kerbs-sheet.jpg" alt="A sheet comparing Scene 4's creek as built, always moving, with a version held still by steel kerbs." loading="lazy"><figcaption>Scene 4's creek, as built and with kerbs. As built, it never settles, and I kept it that way.</figcaption></figure>
+<aside class="box numbers"><p class="box-title">By the numbers, end of Saturday</p><div class="num-grid"><div class="num"><span class="num-v">156</span><span class="num-l">git commits (100 in Post 2)</span></div><div class="num"><span class="num-v">105</span><span class="num-l">Diversion commits (67)</span></div><div class="num"><span class="num-v">57</span><span class="num-l">automated tests, all passing (49)</span></div><div class="num"><span class="num-v">25</span><span class="num-l">packaged Windows builds (15)</span></div><div class="num"><span class="num-v">4 + 1</span><span class="num-l">scenes, plus The Back Lot</span></div><div class="num"><span class="num-v">9</span><span class="num-l">kit pieces (7)</span></div><div class="num"><span class="num-v">6</span><span class="num-l">Rodin models remade or replaced</span></div><div class="num"><span class="num-v">18</span><span class="num-l">Claude Code conversations (11)</span></div><div class="num"><span class="num-v">222</span><span class="num-l">captures in the raw log (145)</span></div></div></aside>
+
+<h2>What worries me</h2>
+<p>I am the only person who has played the game, and I believe that presents multiple issues for me. First, I think it will be difficult to balance the game, as I have played each level countless times. Without being able to get into the mindset of a first-time player, I am not sure I will use the tools the way they might, with less experience. Secondly, I honestly have no idea if it is fun. I know I love it, but without someone else&rsquo;s eyes on it, there&rsquo;s the potential it is just my ugly little child that only I can appreciate or see the beauty in.</p>
+<h2>Next</h2>
+<p>Balancing, and some changes to wording and text, is all I plan to work on further inside the game at this point. There are some Claude-isms (which are regularly fantastic! - but is not me) and strange things I don&rsquo;t want in the game, and I want to be sure every piece is of my vision. Beyond this, I really hope to cut an interesting and engaging gameplay video to go along with my submission.</p>
+  </div>
+</article>
+<nav class="prevnext"><a class="pn prev" href="../post-2/"><span>Previous</span>The finale, and a facelift</a> </nav>
+</main>
+<footer class="foot"><div class="tiles" aria-hidden="true"></div><p>BIGGER! is a solo entry to the Epic AI MegaJam 2026, made in Unreal Engine 5.9. Written by me; the facts are checked against my raw dev log.</p></footer>
+</body>
+</html>
